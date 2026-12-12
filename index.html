@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS AI</title>
+
+<style>
+body {
+  background: #050b16;
+  color: #38bdf8;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 25px;
+}
+
+h1 {
+  letter-spacing: 7px;
+  margin-top: 35px;
+}
+
+#orb {
+  width: 170px;
+  height: 170px;
+  border: 3px solid #38bdf8;
+  border-radius: 50%;
+  margin: 45px auto 25px;
+  box-shadow: 0 0 35px #0284c7;
+  display: grid;
+  place-items: center;
+  font-size: 48px;
+}
+
+input {
+  width: 75%;
+  max-width: 400px;
+  padding: 14px;
+  background: #101d30;
+  color: white;
+  border: 1px solid #38bdf8;
+  border-radius: 8px;
+}
+
+button {
+  padding: 13px 18px;
+  margin: 8px;
+  background: #075985;
+  color: white;
+  border: 1px solid #38bdf8;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#response {
+  color: white;
+  margin: 25px auto;
+  max-width: 500px;
+  line-height: 1.6;
+}
+
+#status {
+  color: #94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<h1>J.A.R.V.I.S.</h1>
+<p>JUST A RATHER VERY INTELLIGENT SYSTEM</p>
+
+<div id="orb">◉</div>
+
+<p id="status">SYSTEM ONLINE</p>
+
+<input id="command"
+placeholder="Ask me something...">
+
+<br>
+
+<button onclick="sendCommand()">SEND</button>
+<button onclick="listen()">🎙 SPEAK</button>
+
+<div id="response">
+Awaiting your instructions, sir.
+</div>
+
+<script>
+
+function speak(text) {
+  const voice = new SpeechSynthesisUtterance(text);
+  voice.rate = 0.95;
+  speechSynthesis.speak(voice);
+}
+
+function respond(command) {
+  const c = command.toLowerCase();
+  let answer;
+
+  if (c.includes("hello")) {
+    answer = "Hello! All systems are operational.";
+
+  } else if (c.includes("time")) {
+    answer = "The current time is " +
+      new Date().toLocaleTimeString();
+
+  } else if (c.includes("date")) {
+    answer = "Today is " +
+      new Date().toLocaleDateString();
+
+  } else if (c.includes("who are you")) {
+    answer = "I am JARVIS, your personal AI assistant.";
+
+  } else if (c.includes("joke")) {
+    answer = "Why did the computer get cold? " +
+      It left its Windows open.";
+
+  } else if (c.includes("open youtube")) {
+    answer = "Opening YouTube.";
+    window.open("https://youtube.com", "_blank");
+
+  } else if (c.includes("open google")) {
+    answer = "Opening Google.";
+    window.open("https://google.com", "_blank");
+
+  } else {
+    answer = "I don't know how to do that yet. " +
+      "My intelligence is still being developed.";
+  }
+
+  document.getElementById("response").textContent =
+    answer;
+
+  speak(answer);
+}
+
+function sendCommand() {
+  const input = document.getElementById("command");
+  if (!input.value.trim()) return;
+
+  respond(input.value);
+  input.value = "";
+}
+
+function listen() {
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    document.getElementById("status").textContent =
+      "Voice recognition unavailable. Please type instead.";
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = "en-CA";
+  recognition.onstart = () => {
+    document.getElementById("status").textContent =
+      "LISTENING...";
+  };
+
+  recognition.onresult = (event) => {
+    const words = event.results[0][0].transcript;
+    document.getElementById("command").value = words;
+    respond(words);
+    document.getElementById("status").textContent =
+      "SYSTEM ONLINE";
+  };
+
+  recognition.onerror = () => {
+    document.getElementById("status").textContent =
+      "Voice error. Try typing instead.";
+  };
+
+  recognition.start();
+}
+
+</script>
+</body>
+</html>
